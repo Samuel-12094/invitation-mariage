@@ -23,6 +23,10 @@ Les sections « Notre histoire » et « Tenue » sont masquées pour l'instant (
 
 Format de la date : `AAAA-MM-JJTHH:MM:SS+01:00` (le `+01:00` correspond à l'heure du Bénin).
 
+## Envoi des invitations par WhatsApp
+
+La page `envoyer.html` permet d'envoyer l'invitation à une personne (nom, prénom, numéro) directement sur son WhatsApp. Configuration (Meta + Vercel) : voir `ENVOI-WHATSAPP.md`.
+
 ## Mise en ligne
 
 Voir les étapes GitHub + Vercel données avec le projet. Après chaque modification, renvoyez les fichiers sur GitHub : Vercel met le site à jour tout seul.
