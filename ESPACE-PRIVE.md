@@ -45,6 +45,7 @@ Le serveur ne tient aucun registre des invités : il signe et il vérifie, il ne
 - Le menu de partage appartient au système : la conversation n’est jamais présélectionnée.
 - Le partage natif est fiable sur Android et iOS. Sur ordinateur, le repli téléchargement prend le relais.
 - La carte est personnalisée au nom et au nombre de places. Le fond floral est dessiné dans le navigateur, il ne reprend pas les illustrations du modèle fourni.
+- Le dessin de la carte est celui déjà en place : il est retenu tel quel, aucune refonte n'est prévue.
 - L’historique « Invités servis depuis cet appareil » reste dans le navigateur utilisé, sans synchronisation entre appareils.
 
 ## Mise en ligne
