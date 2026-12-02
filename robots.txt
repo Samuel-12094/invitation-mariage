@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /espace-prive
+Disallow: /espace-prive.html

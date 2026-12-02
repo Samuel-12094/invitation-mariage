@@ -1,5 +1,13 @@
 .DS_Store
 
+# Secrets locaux (jamais versionnes)
+.env
+.env.local
+.env.*.local
+
+# Dossier local créé par Vercel CLI
+.vercel/
+
 # Configuration locale des agents IA (non versionnee)
 .claude/
 .opencode/

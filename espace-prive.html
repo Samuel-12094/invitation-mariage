@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Espace privé — Isabelle &amp; Robert</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F6EEE1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cinzel:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --creme: #F6EEE1;
+    --clair: #FBF6EC;
+    --terra: #B5573A;
+    --terra-f: #964329;
+    --brun: #3B2418;
+    --doux: #6E4D3C;
+    --ligne: rgba(59, 36, 24, .14);
+    --ok: #2F6B3F;
+    --err: #A22B1C;
+  }
+  * { box-sizing: border-box; }
+  html, body { min-height: 100%; }
+  body {
+    margin: 0;
+    background: var(--creme);
+    color: var(--brun);
+    font-family: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+  }
+  .surtitre {
+    margin: 0 0 .6rem;
+    font-size: .72rem;
+    font-weight: 500;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--terra);
+  }
+  h1 {
+    margin: 0 0 .5rem;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 1.6rem;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  h2 {
+    margin: 0 0 .7rem;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: .95rem;
+    font-weight: 500;
+    letter-spacing: .06em;
+    color: var(--doux);
+  }
+  .sous {
+    margin: 0;
+    font-weight: 300;
+    color: var(--doux);
+  }
+  a { color: var(--terra); }
+
+  /* Verrou */
+  .verrou {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: grid;
+    place-items: center;
+    padding: 1.25rem;
+    background: var(--creme);
+  }
+  .verrou[hidden] { display: none; }
+  .boite {
+    width: 100%;
+    max-width: 25rem;
+    padding: 2rem 1.5rem;
+    background: var(--clair);
+    border: 1px solid var(--ligne);
+    border-radius: 18px;
+    box-shadow: 0 18px 48px rgba(59, 36, 24, .10);
+  }
+  .boite .sous { margin-bottom: 1.6rem; }
+  .form-code { display: grid; gap: 1rem; }
+
+  /* Champs */
+  .champ {
+    display: grid;
+    gap: .4rem;
+    font-size: .74rem;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--doux);
+  }
+  input {
+    width: 100%;
+    padding: .8rem .9rem;
+    font: inherit;
+    font-size: 1rem;
+    letter-spacing: normal;
+    text-transform: none;
+    color: var(--brun);
+    background: #fff;
+    border: 1px solid rgba(59, 36, 24, .22);
+    border-radius: 12px;
+  }
+  input:focus-visible,
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--terra);
+    outline-offset: 2px;
+  }
+
+  /* Boutons */
+  .bouton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .55rem;
+    padding: .9rem 1.25rem;
+    font: inherit;
+    font-weight: 500;
+    letter-spacing: .03em;
+    color: #FFF8F0;
+    text-decoration: none;
+    background: var(--terra);
+    border: 1px solid var(--terra);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color .15s ease;
+  }
+  .bouton:hover { background: var(--terra-f); border-color: var(--terra-f); }
+  .bouton:disabled { opacity: .55; cursor: default; }
+  .bouton:disabled:hover { background: var(--terra); border-color: var(--terra); }
+  .bouton.secondaire {
+    color: var(--terra);
+    background: transparent;
+  }
+  .bouton.secondaire:hover { background: rgba(181, 87, 58, .08); }
+  .bouton.petit { padding: .55rem .95rem; font-size: .82rem; }
+  .lien {
+    padding: 0;
+    font: inherit;
+    font-size: .85rem;
+    color: var(--doux);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+  .lien:hover { color: var(--terra); }
+
+  /* Espace */
+  main {
+    max-width: 34rem;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 4rem;
+  }
+  .entete {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.9rem;
+  }
+  .panneau {
+    padding: 1.4rem 1.25rem;
+    background: var(--clair);
+    border: 1px solid var(--ligne);
+    border-radius: 18px;
+    box-shadow: 0 12px 36px rgba(59, 36, 24, .07);
+  }
+  .duo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .85rem;
+  }
+  .trois {
+    display: grid;
+    grid-template-columns: 1fr 7rem;
+    gap: .85rem;
+    margin-top: .85rem;
+  }
+  .aide {
+    margin: .6rem 0 0;
+    font-size: .82rem;
+    color: var(--doux);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-top: 1.4rem;
+  }
+  .actions.fin { margin-top: .9rem; }
+  #etat {
+    min-height: 1.4rem;
+    margin: .9rem 0 0;
+    font-size: .9rem;
+  }
+  #etat.ok { color: var(--ok); }
+  #etat.err { color: var(--err); }
+  #erreur-code {
+    min-height: 1.2rem;
+    margin: 0;
+    font-size: .88rem;
+    color: var(--err);
+  }
+  .note {
+    margin: 1.4rem 0 0;
+    font-size: .85rem;
+    line-height: 1.6;
+    color: var(--doux);
+  }
+
+  /* Aperçu de la carte */
+  .apercu-bloc { margin-top: 1.6rem; }
+  .apercu-bloc[hidden] { display: none; }
+  #carte {
+    display: block;
+    width: 100%;
+    max-width: 20rem;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 14px;
+    box-shadow: 0 16px 40px rgba(59, 36, 24, .18);
+  }
+  .recap {
+    margin: .9rem 0 0;
+    text-align: center;
+    font-size: .9rem;
+    color: var(--doux);
+  }
+  .recap strong { color: var(--brun); font-weight: 500; }
+  .message { margin-top: 1.2rem; }
+  .message summary {
+    font-size: .85rem;
+    color: var(--doux);
+    cursor: pointer;
+  }
+  .message textarea {
+    width: 100%;
+    margin-top: .6rem;
+    padding: .8rem .9rem;
+    font: inherit;
+    font-size: .9rem;
+    line-height: 1.5;
+    color: var(--brun);
+    background: #fff;
+    border: 1px solid var(--ligne);
+    border-radius: 12px;
+    resize: vertical;
+  }
+
+  /* Historique local */
+  .histoire { margin-top: 2.2rem; }
+  .histoire-tete {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .histoire ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: .4rem;
+  }
+  .histoire li {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: baseline;
+    gap: .8rem;
+    padding: .55rem .85rem;
+    font-size: .9rem;
+    background: var(--clair);
+    border-radius: 10px;
+  }
+  .histoire code {
+    font-family: 'Jost', monospace;
+    font-size: .85rem;
+    letter-spacing: .08em;
+    color: var(--terra);
+  }
+  .histoire small {
+    color: var(--doux);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 26rem) {
+    .duo { grid-template-columns: 1fr; }
+    .trois { grid-template-columns: 1fr; }
+    .entete { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="verrou" id="verrou">
+  <div class="boite">
+    <p class="surtitre">Isabelle &amp; Robert</p>
+    <h1>Espace privé</h1>
+    <p class="sous">Saisissez le code d’accès pour préparer les invitations.</p>
+    <form class="form-code" id="form-code" autocomplete="off">
+      <label class="champ" for="code">Code d’accès
+        <input id="code" type="password" autocomplete="current-password" required>
+      </label>
+      <button class="bouton" type="submit">Entrer</button>
+      <p id="erreur-code" role="alert" aria-live="assertive"></p>
+    </form>
+  </div>
+</div>
+
+<main id="espace" hidden>
+  <div class="entete">
+    <div>
+      <p class="surtitre">Isabelle &amp; Robert</p>
+      <h1>Espace privé</h1>
+      <p class="sous">Préparez la carte d’un invité, puis partagez-la sur WhatsApp.</p>
+    </div>
+    <button class="bouton secondaire petit" id="verrouiller" type="button">Verrouiller</button>
+  </div>
+
+  <section class="panneau" aria-labelledby="titre-invite">
+    <h2 id="titre-invite">L’invité</h2>
+    <form id="form-invite" autocomplete="off">
+      <div class="duo">
+        <label class="champ" for="prenom">Prénom
+          <input id="prenom" name="prenom" autocomplete="off" autocapitalize="words" placeholder="Awa">
+        </label>
+        <label class="champ" for="nom">Nom
+          <input id="nom" name="nom" autocomplete="off" autocapitalize="words" placeholder="Dossou">
+        </label>
+      </div>
+      <div class="trois">
+        <label class="champ" for="places">Places
+          <input id="places" name="places" type="number" inputmode="numeric" min="1" max="20" step="1" value="1" required>
+        </label>
+      </div>
+      <p class="aide">Pour une famille, indiquez « Famille » comme prénom et le nom de la famille.</p>
+
+      <div class="actions">
+        <button class="bouton" id="generer" type="submit">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3M20 20h-3"/>
+          </svg>
+          Générer la carte
+        </button>
+      </div>
+      <p id="etat" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section class="apercu-bloc" id="apercu-bloc" hidden aria-labelledby="titre-apercu">
+    <div class="panneau">
+      <h2 id="titre-apercu">La carte</h2>
+      <canvas id="carte" width="1080" height="1826" role="img" aria-label="Carte d’invitation personnalisée"></canvas>
+      <p class="recap" id="recap"></p>
+      <div class="actions">
+        <button class="bouton" id="partager" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/>
+          </svg>
+          Partager sur WhatsApp
+        </button>
+        <button class="bouton secondaire" id="telecharger" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/>
+          </svg>
+          Télécharger l’image
+        </button>
+      </div>
+      <div class="actions fin">
+        <button class="lien" id="copier" type="button">Copier le message</button>
+        <a class="lien" id="controle" href="#" target="_blank" rel="noopener">Ouvrir le lien de contrôle</a>
+      </div>
+      <details class="message" id="bloc-message">
+        <summary>Message à joindre</summary>
+        <textarea id="texte-message" readonly rows="7" aria-label="Message à joindre à la carte"></textarea>
+      </details>
+    </div>
+  </section>
+
+  <p class="note">La carte est dessinée dans votre navigateur, puis signée par le serveur. Le QR code ouvre la page de contrôle, qui vérifie la signature : un nom ou un nombre de places modifié est refusé. Rien n’est envoyé automatiquement.</p>
+
+  <section class="histoire" id="bloc-histoire" hidden>
+    <div class="histoire-tete">
+      <h2>Invités servis depuis cet appareil</h2>
+      <button class="lien" id="vider" type="button">Effacer</button>
+    </div>
+    <ul id="hist"></ul>
+  </section>
+</main>
+
+<script src="assets/qr.js"></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const CODE_HASH = '1d0d95923a2718f61e61b33bf97732599842b634d96c4e840a90a9b64d36a111';
+  const CLE_SESSION = 'espace-prive-ok';
+  const CLE_CODE = 'espace-prive-code';
+  const CLE_HIST = 'invitations-servies';
+
+  const MESSAGE = nomComplet => `Bonjour ${nomComplet},
+
+Les familles Samon Gani Toni / Sanni et Koulodi Affoukpatché / Kossi Ahokpè ont le bonheur de vous faire part du mariage de leurs enfants.
+
+*Isabelle & Robert*
+
+Vous êtes cordialement invité(e) à la célébration religieuse de leur mariage :
+Samedi 12 décembre 2026 à 10h00
+Église UEEB Antioche, Abomey-Calavi
+
+Votre carte d’invitation est jointe à ce message. Elle porte votre nom et sera contrôlée à l’entrée.
+
+Soyez abondamment béni !`;
+
+  /* ── Accès ─────────────────────────────────────────────────── */
+
+  let codeAcces = sessionStorage.getItem(CLE_CODE) || '';
+
+  async function empreinte(texte) {
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texte));
+    return [...new Uint8Array(digest)].map(o => o.toString(16).padStart(2, '0')).join('');
+  }
+
+  function deverrouiller() {
+    $('#verrou').hidden = true;
+    $('#espace').hidden = false;
+    $('#prenom').focus();
+  }
+
+  if (sessionStorage.getItem(CLE_SESSION) === 'ok' && codeAcces) deverrouiller();
+
+  $('#form-code').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const champ = $('#code');
+    const erreur = $('#erreur-code');
+    erreur.textContent = '';
+    if (!crypto.subtle) {
+      erreur.textContent = 'Ouvrez cette page en HTTPS pour vérifier le code.';
+      return;
+    }
+    // La casse et les espaces superflus sont ignorés : plus simple sur un téléphone.
+    const saisie = champ.value.trim().toLowerCase();
+    const h = await empreinte(saisie);
+    if (h === CODE_HASH) {
+      codeAcces = saisie;
+      sessionStorage.setItem(CLE_SESSION, 'ok');
+      sessionStorage.setItem(CLE_CODE, saisie);
+      deverrouiller();
+    } else {
+      erreur.textContent = 'Code incorrect.';
+      champ.value = '';
+      champ.focus();
+    }
+  });
+
+  $('#verrouiller').addEventListener('click', () => {
+    sessionStorage.removeItem(CLE_SESSION);
+    sessionStorage.removeItem(CLE_CODE);
+    codeAcces = '';
+    location.reload();
+  });
+
+  /* ── Carte ─────────────────────────────────────────────────── */
+
+  const CARTE_L = 1080;
+  const CARTE_H = 1826;
+  const ROSE = {
+    fondHaut: '#FEFAF7',
+    fondMilieu: '#FBEDEB',
+    fondBas: '#F6DDE0',
+    cadre: '#DDA3AE',
+    profond: '#7A2B3E',
+    moyen: '#A34C63',
+    clair: '#A85E72',
+    doux: '#8A4A57',
+    discret: '#83545F'
+  };
+
+  const canvas = $('#carte');
+  let carteCourante = null;
+
+  async function chargerPolices() {
+    const demandes = [
+      "italic 400 104px 'Bodoni Moda'",
+      "400 52px 'Bodoni Moda'",
+      "italic 400 28px 'Bodoni Moda'",
+      "500 26px 'Cinzel'",
+      "300 18px 'Jost'",
+      "400 24px 'Jost'",
+      "500 19px 'Jost'",
+      "500 27px 'Jost'",
+      "500 38px 'Jost'"
+    ];
+    await Promise.all(demandes.map(f => document.fonts.load(f).catch(() => {})));
+    await document.fonts.ready;
+  }
+
+  function arrondi(g, x, y, l, h, r) {
+    g.beginPath();
+    g.moveTo(x + r, y);
+    g.arcTo(x + l, y, x + l, y + h, r);
+    g.arcTo(x + l, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r);
+    g.arcTo(x, y, x + l, y, r);
+    g.closePath();
+  }
+
+  function largeurTexte(g, texte) {
+    return g.measureText(texte).width;
+  }
+
+  function ecrireEspace(g, texte, centreX, y, espacement) {
+    const largeurs = [...texte].map(c => g.measureText(c).width);
+    const total = largeurs.reduce((a, b) => a + b, 0) + espacement * (texte.length - 1);
+    let x = centreX - total / 2;
+    g.textAlign = 'left';
+    [...texte].forEach((c, i) => {
+      g.fillText(c, x, y);
+      x += largeurs[i] + espacement;
+    });
+  }
+
+  function ecrireCentre(g, texte, y, police, couleur, espacement) {
+    g.save();
+    g.font = police;
+    g.fillStyle = couleur;
+    g.textAlign = 'center';
+    if (espacement) ecrireEspace(g, texte, CARTE_L / 2, y, espacement);
+    else g.fillText(texte, CARTE_L / 2, y);
+    g.restore();
+  }
+
+  function ajuster(g, texte, police, taille, largeurMax) {
+    let t = taille;
+    do {
+      g.font = police.replace(/\d+(\.\d+)?px/, `${t}px`);
+      if (largeurTexte(g, texte) <= largeurMax) return police.replace(/\d+(\.\d+)?px/, `${t}px`);
+      t -= 2;
+    } while (t > 20);
+    return police.replace(/\d+(\.\d+)?px/, `${t}px`);
+  }
+
+  function envelopper(g, texte, largeurMax) {
+    const mots = texte.split(' ');
+    const lignes = [];
+    let courante = '';
+    for (const mot of mots) {
+      const essai = courante ? `${courante} ${mot}` : mot;
+      if (largeurTexte(g, essai) > largeurMax && courante) {
+        lignes.push(courante);
+        courante = mot;
+      } else {
+        courante = essai;
+      }
+    }
+    if (courante) lignes.push(courante);
+    return lignes;
+  }
+
+  /* Fleurs : pétales en anneaux concentriques, feuillages et tiges. */
+  function petale(g, distance, longueur, largeur) {
+    const degrade = g.createLinearGradient(distance, 0, distance + longueur, 0);
+    degrade.addColorStop(0, '#C87B8C');
+    degrade.addColorStop(0.55, '#E9AFB9');
+    degrade.addColorStop(1, '#F8DFE2');
+    g.fillStyle = degrade;
+    g.beginPath();
+    g.moveTo(distance, 0);
+    g.bezierCurveTo(distance + longueur * 0.4, -largeur, distance + longueur * 0.95, -largeur * 0.55, distance + longueur, 0);
+    g.bezierCurveTo(distance + longueur * 0.95, largeur * 0.55, distance + longueur * 0.4, largeur, distance, 0);
+    g.closePath();
+    g.fill();
+  }
+
+  function feuille(g, angle, longueur, largeur, opacite) {
+    g.save();
+    g.rotate(angle);
+    g.globalAlpha = opacite;
+    const degrade = g.createLinearGradient(0, 0, longueur, 0);
+    degrade.addColorStop(0, '#8C9E82');
+    degrade.addColorStop(1, '#B6C3AB');
+    g.fillStyle = degrade;
+    g.beginPath();
+    g.moveTo(0, 0);
+    g.bezierCurveTo(longueur * 0.25, -largeur, longueur * 0.78, -largeur * 0.75, longueur, 0);
+    g.bezierCurveTo(longueur * 0.78, largeur * 0.75, longueur * 0.25, largeur, 0, 0);
+    g.closePath();
+    g.fill();
+    g.restore();
+  }
+
+  function rose(g, cx, cy, taille, rotation) {
+    g.save();
+    g.translate(cx, cy);
+    g.rotate(rotation);
+    g.scale(taille, taille);
+
+    const anneaux = [
+      { n: 6, distance: 9, longueur: 56, largeur: 30 },
+      { n: 6, distance: 5, longueur: 43, largeur: 23 },
+      { n: 5, distance: 3, longueur: 31, largeur: 16 },
+      { n: 4, distance: 1, longueur: 20, largeur: 10 }
+    ];
+
+    for (const [index, anneau] of anneaux.entries()) {
+      for (let i = 0; i < anneau.n; i += 1) {
+        const angle = (Math.PI * 2 * i) / anneau.n + index * 0.62;
+        g.save();
+        g.rotate(angle);
+        petale(g, anneau.distance, anneau.longueur, anneau.largeur);
+        g.restore();
+      }
+    }
+
+    const coeurRose = g.createRadialGradient(0, 0, 2, 0, 0, 26);
+    coeurRose.addColorStop(0, 'rgba(150, 58, 78, .55)');
+    coeurRose.addColorStop(1, 'rgba(150, 58, 78, 0)');
+    g.fillStyle = coeurRose;
+    g.beginPath();
+    g.arc(0, 0, 26, 0, Math.PI * 2);
+    g.fill();
+    g.restore();
+  }
+
+  function bouquet(g, cx, cy, taille, rotation) {
+    g.save();
+    g.translate(cx, cy);
+    g.rotate(rotation);
+    g.scale(taille, taille);
+    feuille(g, -2.75, 96, 27, 0.8);
+    feuille(g, -2.15, 108, 25, 0.7);
+    feuille(g, -1.55, 82, 22, 0.75);
+    feuille(g, 0.4, 98, 26, 0.8);
+    feuille(g, 0.95, 84, 22, 0.65);
+    rose(g, 0, 0, 1, 0);
+    rose(g, -78, 54, 0.58, 1.2);
+    rose(g, 62, 46, 0.48, 2.6);
+    g.restore();
+  }
+
+  function coeur(g, cx, cy, taille) {
+    g.save();
+    g.translate(cx, cy);
+    g.fillStyle = '#D2738A';
+    g.beginPath();
+    g.moveTo(0, taille * 0.75);
+    g.bezierCurveTo(-taille * 1.35, -taille * 0.15, -taille * 0.6, -taille * 1.15, 0, -taille * 0.35);
+    g.bezierCurveTo(taille * 0.6, -taille * 1.15, taille * 1.35, -taille * 0.15, 0, taille * 0.75);
+    g.closePath();
+    g.fill();
+    g.restore();
+  }
+
+  function dessinerQR(g, url, x, y, taille) {
+    const qr = qrcode(0, 'M');
+    qr.addData(url);
+    qr.make();
+    const modules = qr.getModuleCount();
+    const cellule = taille / modules;
+    g.fillStyle = '#2A1A1F';
+    for (let ligne = 0; ligne < modules; ligne += 1) {
+      for (let colonne = 0; colonne < modules; colonne += 1) {
+        if (!qr.isDark(ligne, colonne)) continue;
+        g.fillRect(
+          x + colonne * cellule,
+          y + ligne * cellule,
+          Math.ceil(cellule),
+          Math.ceil(cellule)
+        );
+      }
+    }
+  }
+
+  function dessinerCarte(invitation) {
+    const g = canvas.getContext('2d');
+    canvas.width = CARTE_L;
+    canvas.height = CARTE_H;
+    g.textBaseline = 'alphabetic';
+    g.textAlign = 'center';
+
+    // Fond
+    const fond = g.createLinearGradient(0, 0, 0, CARTE_H);
+    fond.addColorStop(0, ROSE.fondHaut);
+    fond.addColorStop(0.45, ROSE.fondMilieu);
+    fond.addColorStop(1, ROSE.fondBas);
+    g.fillStyle = fond;
+    g.fillRect(0, 0, CARTE_L, CARTE_H);
+
+    const halo = g.createRadialGradient(CARTE_L / 2, CARTE_H * 0.42, 80, CARTE_L / 2, CARTE_H * 0.42, CARTE_H * 0.72);
+    halo.addColorStop(0, 'rgba(255, 255, 255, .55)');
+    halo.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    g.fillStyle = halo;
+    g.fillRect(0, 0, CARTE_L, CARTE_H);
+
+    // Cadre
+    g.strokeStyle = ROSE.cadre;
+    g.lineWidth = 2.4;
+    arrondi(g, 30, 30, CARTE_L - 60, CARTE_H - 60, 26);
+    g.stroke();
+    g.strokeStyle = 'rgba(221, 163, 174, .55)';
+    g.lineWidth = 1;
+    arrondi(g, 46, 46, CARTE_L - 92, CARTE_H - 92, 18);
+    g.stroke();
+
+    // Fleurs
+    bouquet(g, 172, 152, 0.96, -0.22);
+    bouquet(g, 924, 1692, 0.78, 2.72);
+
+    // En-tête
+    coeur(g, CARTE_L / 2, 118, 22);
+    ecrireCentre(g, 'INVITATION', 208, "500 26px 'Cinzel'", ROSE.moyen, 9);
+    g.strokeStyle = ROSE.cadre;
+    g.lineWidth = 1.4;
+    g.beginPath();
+    g.moveTo(CARTE_L / 2 - 108, 238);
+    g.lineTo(CARTE_L / 2 + 108, 238);
+    g.stroke();
+
+    // Les mariés
+    ecrireCentre(g, 'Isabelle', 358, ajuster(g, 'Isabelle', "italic 400 104px 'Bodoni Moda'", 104, 760), ROSE.profond);
+    ecrireCentre(g, '&', 424, "italic 400 56px 'Bodoni Moda'", ROSE.clair);
+    ecrireCentre(g, 'Robert', 528, ajuster(g, 'Robert', "italic 400 104px 'Bodoni Moda'", 104, 760), ROSE.profond);
+
+    // Formule : coupure fixe, pour un équilibre stable quelle que soit la mesure des polices.
+    let y = 604;
+    const formule = ['ont la joie de vous convier à la célébration', 'religieuse de leur mariage'];
+    for (const ligne of formule) {
+      ecrireCentre(g, ligne, y, "italic 400 26px 'Bodoni Moda'", ROSE.doux);
+      y += 42;
+    }
+
+    // Date et lieu
+    y += 26;
+    ecrireCentre(g, 'samedi 12 décembre 2026  ·  10h00', y, "500 27px 'Jost'", ROSE.moyen);
+    y += 44;
+    g.font = "400 24px 'Jost'";
+    const lieu = envelopper(g, 'Église UEEB Antioche, Abomey-Calavi', 720);
+    for (const ligne of lieu) {
+      ecrireCentre(g, ligne, y, "400 24px 'Jost'", ROSE.doux);
+      y += 34;
+    }
+
+    // Séparateur
+    y += 18;
+    g.strokeStyle = ROSE.cadre;
+    g.lineWidth = 1.2;
+    g.beginPath();
+    g.moveTo(CARTE_L / 2 - 190, y);
+    g.lineTo(CARTE_L / 2 + 190, y);
+    g.stroke();
+
+    // Destinataire
+    y += 48;
+    ecrireCentre(g, 'RÉSERVÉE À', y, "500 19px 'Jost'", ROSE.moyen, 5);
+    y += 66;
+    ecrireCentre(g, invitation.nom, y, ajuster(g, invitation.nom, "400 52px 'Bodoni Moda'", 52, 740), ROSE.profond);
+    y += 52;
+    ecrireCentre(
+      g,
+      invitation.places === 1 ? 'Valable pour 1 place' : `Valable pour ${invitation.places} places`,
+      y,
+      "500 24px 'Jost'",
+      ROSE.clair
+    );
+
+    // QR
+    const boite = 448;
+    const qrTaille = 344;
+    const qrX = CARTE_L / 2 - boite / 2;
+    const qrY = y + 54;
+    g.save();
+    g.shadowColor = 'rgba(122, 43, 62, .18)';
+    g.shadowBlur = 26;
+    g.shadowOffsetY = 10;
+    g.fillStyle = '#FFFFFF';
+    arrondi(g, qrX, qrY, boite, boite, 26);
+    g.fill();
+    g.restore();
+    dessinerQR(g, invitation.url, qrX + (boite - qrTaille) / 2, qrY + (boite - qrTaille) / 2, qrTaille);
+
+    // Code et mentions
+    y = qrY + boite + 70;
+    ecrireCentre(g, invitation.code, y, "500 38px 'Jost'", ROSE.moyen, 10);
+    y += 56;
+    ecrireCentre(g, 'Présentez ce QR code à l’entrée', y, "500 21px 'Jost'", ROSE.doux);
+    y += 36;
+    ecrireCentre(g, 'Invitation personnelle  ·  non transférable', y, "300 18px 'Jost'", ROSE.discret);
+  }
+
+  /* ── État et actions ───────────────────────────────────────── */
+
+  const etat = (msg, cls) => {
+    const e = $('#etat');
+    e.textContent = msg;
+    e.className = cls || '';
+  };
+
+  const nomComplet = () => [$('#prenom').value.trim(), $('#nom').value.trim()].filter(Boolean).join(' ');
+
+  function nomFichier(nom) {
+    const base = nom
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-zA-Z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .toLowerCase();
+    return `invitation-${base || 'invite'}.png`;
+  }
+
+  function versBlob() {
+    return new Promise((resoudre, rejeter) => {
+      canvas.toBlob(blob => (blob ? resoudre(blob) : rejeter(new Error('Image impossible à produire.'))), 'image/png');
+    });
+  }
+
+  function telecharger(blob, nom) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = nom;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  }
+
+  async function copierTexte(texte) {
+    try {
+      await navigator.clipboard.writeText(texte);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function ouvrirMessage() {
+    const bloc = $('#bloc-message');
+    if (!bloc) return;
+    bloc.open = true;
+    const zone = $('#texte-message');
+    zone.focus();
+    zone.select();
+  }
+
+  /* ── Génération ────────────────────────────────────────────── */
+
+  $('#form-invite').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const nom = nomComplet();
+    const places = Number($('#places').value);
+
+    if (!nom) {
+      etat('Indiquez au moins le prénom de l’invité.', 'err');
+      $('#prenom').focus();
+      return;
+    }
+    if (!Number.isInteger(places) || places < 1 || places > 20) {
+      etat('Le nombre de places doit être compris entre 1 et 20.', 'err');
+      $('#places').focus();
+      return;
+    }
+    if (!codeAcces) {
+      etat('Session expirée : verrouillez puis ressaisissez le code d’accès.', 'err');
+      return;
+    }
+
+    const bouton = $('#generer');
+    bouton.disabled = true;
+    etat('Signature en cours…');
+
+    try {
+      const reponse = await fetch('/api/signer', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code: codeAcces, nom, places })
+      });
+      const corps = await reponse.json().catch(() => null);
+
+      if (reponse.status === 501) {
+        etat('La signature n’est pas configurée sur le serveur (variables manquantes).', 'err');
+        return;
+      }
+      if (reponse.status === 401) {
+        etat('Code d’accès refusé par le serveur.', 'err');
+        return;
+      }
+      if (reponse.status === 429) {
+        etat('Trop de tentatives. Réessayez dans quinze minutes.', 'err');
+        return;
+      }
+      if (!reponse.ok || !corps || !corps.code || !corps.url) {
+        etat(corps && corps.erreur ? corps.erreur : 'La génération a échoué. Réessayez.', 'err');
+        return;
+      }
+
+      await chargerPolices();
+      dessinerCarte({ nom, places, code: corps.code, url: corps.url });
+
+      carteCourante = { nom, places, code: corps.code, url: corps.url };
+      canvas.setAttribute('aria-label', `Carte d’invitation de ${nom}, ${places === 1 ? '1 place' : places + ' places'}, code ${corps.code}`);
+
+      $('#apercu-bloc').hidden = false;
+      const recap = $('#recap');
+      const fortNom = document.createElement('strong');
+      fortNom.textContent = nom;
+      const fortCode = document.createElement('strong');
+      fortCode.textContent = corps.code;
+      recap.replaceChildren(
+        fortNom,
+        document.createTextNode(` · ${places === 1 ? '1 place' : places + ' places'} · code `),
+        fortCode
+      );
+      $('#controle').href = corps.url;
+      $('#texte-message').value = MESSAGE(nom);
+
+      memoriser({ n: nom, p: places, c: corps.code });
+      etat('Carte générée. Partagez-la depuis votre téléphone.', 'ok');
+      $('#apercu-bloc').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch {
+      etat('Serveur injoignable. Vérifiez la connexion, puis réessayez.', 'err');
+    } finally {
+      bouton.disabled = false;
+    }
+  });
+
+  $('#partager').addEventListener('click', async () => {
+    if (!carteCourante) return;
+    const texte = MESSAGE(carteCourante.nom);
+    let blob;
+    try {
+      blob = await versBlob();
+    } catch {
+      etat('Image impossible à produire sur ce navigateur.', 'err');
+      return;
+    }
+    const fichier = new File([blob], nomFichier(carteCourante.nom), { type: 'image/png' });
+
+    if (navigator.canShare && navigator.canShare({ files: [fichier] })) {
+      try {
+        await navigator.share({ files: [fichier], text: texte, title: 'Invitation' });
+        etat('Partage proposé au système.', 'ok');
+        return;
+      } catch (e) {
+        if (e && e.name === 'AbortError') return;
+      }
+    }
+
+    telecharger(blob, nomFichier(carteCourante.nom));
+    const copie = await copierTexte(texte);
+    if (!copie) ouvrirMessage();
+    etat(
+      copie
+        ? 'Image téléchargée et message copié : joignez l’image dans WhatsApp.'
+        : 'Image téléchargée : le message est affiché, joignez l’image et copiez-le.',
+      'ok'
+    );
+  });
+
+  $('#telecharger').addEventListener('click', async () => {
+    if (!carteCourante) return;
+    try {
+      const blob = await versBlob();
+      telecharger(blob, nomFichier(carteCourante.nom));
+      etat('Image téléchargée.', 'ok');
+    } catch {
+      etat('Image impossible à produire sur ce navigateur.', 'err');
+    }
+  });
+
+  $('#copier').addEventListener('click', async () => {
+    if (!carteCourante) return;
+    const ok = await copierTexte(MESSAGE(carteCourante.nom));
+    if (!ok) ouvrirMessage();
+    etat(
+      ok ? 'Message copié.' : 'Copie impossible : le message est affiché, sélectionnez-le à la main.',
+      ok ? 'ok' : 'err'
+    );
+  });
+
+  /* ── Historique local ──────────────────────────────────────── */
+
+  function lireHistorique() {
+    try {
+      return JSON.parse(localStorage.getItem(CLE_HIST)) || [];
+    } catch {
+      return [];
+    }
+  }
+
+  function afficherHistorique() {
+    const liste = lireHistorique();
+    $('#bloc-histoire').hidden = liste.length === 0;
+    $('#hist').replaceChildren(
+      ...liste.map(entree => {
+        const li = document.createElement('li');
+        const nomInvite = document.createElement('span');
+        nomInvite.textContent = entree.n;
+        const code = document.createElement('code');
+        code.textContent = entree.c;
+        const date = document.createElement('small');
+        date.textContent = new Date(entree.t).toLocaleString('fr-FR', {
+          day: 'numeric',
+          month: 'short',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+        li.append(nomInvite, code, date);
+        return li;
+      })
+    );
+  }
+
+  function memoriser(entree) {
+    const liste = lireHistorique();
+    liste.unshift({ n: entree.n, p: entree.p, c: entree.c, t: Date.now() });
+    try {
+      localStorage.setItem(CLE_HIST, JSON.stringify(liste.slice(0, 300)));
+    } catch {}
+    afficherHistorique();
+  }
+
+  $('#vider').addEventListener('click', () => {
+    localStorage.removeItem(CLE_HIST);
+    afficherHistorique();
+  });
+
+  afficherHistorique();
+})();
+</script>
+</body>
+</html>
