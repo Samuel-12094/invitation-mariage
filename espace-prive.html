@@ -296,6 +296,47 @@
     .trois { grid-template-columns: 1fr; }
     .entete { flex-direction: column; }
   }
+
+  /* État nom très long (base, tous breakpoints) */
+  .histoire li { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .histoire li > span { overflow-wrap: anywhere; }
+
+  .apercu-vide { display: none; }
+
+  @media (min-width: 64rem) {
+    main {
+      display: grid;
+      max-width: 63rem;
+      padding: 2.5rem 2rem 4rem;
+      grid-template-columns: minmax(0, 34rem) 22.5rem;
+      column-gap: clamp(1.5rem, 3vw, 2.5rem);
+      row-gap: 0;
+      align-items: start;
+      justify-content: center;
+      --carte-l: clamp(11rem, calc((100vh - 18rem) * 0.5915), 20rem);
+      --carte-l: clamp(11rem, calc((100dvh - 18rem) * 0.5915), 20rem);
+    }
+    main[hidden] { display: none; }
+
+    .entete      { grid-area: 1 / 1 / 2 / -1; }
+    .panneau     { grid-area: 2 / 1 / 3 / 2; }
+    .apercu-bloc { grid-area: 2 / 2 / 3 / 3; margin-top: 0; }
+    .apercu-vide { grid-area: 2 / 2 / 3 / 3; }
+    .note        { grid-area: 3 / 2 / 4 / 3; }
+    .histoire    { grid-area: 4 / 1 / 5 / -1; }
+
+    #carte { max-width: var(--carte-l); }
+
+    #apercu-bloc[hidden] ~ .apercu-vide {
+      display: block;
+      width: min(100%, var(--carte-l));
+      aspect-ratio: 1080 / 1826;
+      margin: 0 auto;
+      background: var(--clair);
+      border: 1px dashed rgba(59, 36, 24, .22);
+      border-radius: 14px;
+    }
+  }
 </style>
 </head>
 <body>
@@ -385,6 +426,8 @@
       </details>
     </div>
   </section>
+
+  <div class="apercu-vide" aria-hidden="true"></div>
 
   <p class="note">La carte est dessinée dans votre navigateur, puis signée par le serveur. Le QR code ouvre la page de contrôle, qui vérifie la signature : un nom ou un nombre de places modifié est refusé. Rien n’est envoyé automatiquement.</p>
 
@@ -923,7 +966,12 @@ Soyez abondamment béni !`;
 
       memoriser({ n: nom, p: places, c: corps.code });
       etat('Carte générée. Partagez-la depuis votre téléphone.', 'ok');
-      $('#apercu-bloc').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const apercu = $('#apercu-bloc');
+      const estGrandEcran = window.matchMedia('(min-width: 64rem)').matches;
+      const apercuHorsEcran = apercu.getBoundingClientRect().top < 0;
+      if (!estGrandEcran || apercuHorsEcran) {
+        apercu.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     } catch {
       etat('Serveur injoignable. Vérifiez la connexion, puis réessayez.', 'err');
     } finally {
